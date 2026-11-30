@@ -25,3 +25,6 @@ Veri hazırlığı tamamlandıktan sonra (`T` tablosunda `Power_W` ve `DeltaT_K`
 ```matlab
 [trainedClassifier, validationAccuracy] = trainClassifier(T);
 yTahmin = trainedClassifier.predictFcn(T);
+
+## Not ve Geliştirme Süreci
+Bu çalışma, kestirimci bakım ve makine öğrenmesi iş akışlarını öğrenme ve portfolyo amacıyla hazırlanmıştır. Veri analizi, fiziksel özellik türetme (`Power_W`, `DeltaT_K`) ve model sonuçlarının yorumlanması mühendislik mantığıyla kurgulanmış; kod yazımı, görselleştirme ve dokümantasyon adımlarında yapay zekâ desteğinden yararlanılmıştır.
