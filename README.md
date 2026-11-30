@@ -11,7 +11,7 @@ Ham sensör değerlerine ek olarak iki fiziksel değişken türetilmiştir:
 1. **`1_arizalar_analiz.m`**: Arıza tiplerini ve arızalı/sağlam durumlardaki fiziksel değişken davranışlarını inceler.
 2. **`2_gorsellestirme.m`**: Arıza tipleri ile genel fiziksel ortalamaları iki panelli `subplot` grafiğinde karşılaştırır.
 3. **`3_veri_hazirligi.m`**: `ai4i2020.csv` dosyasını okur, sütunları güvenli biçimde eşleştirir ve `Power_W` ile `DeltaT_K` özelliklerini tabloya ekler.
-4. **`4_ariza_tahmin_modeli.m`** *(veya `ariza_tahmin_modeli.m`)*: Classification Learner ile yapılandırılan, 5-fold cross-validation kullanan ve `fitctree` (`MaxNumSplits = 100`, `gdi`) ile model eğiten fonksiyonu içerir.
+4. **`4ariza_tahmin_modeli.m`**: Classification Learner ile yapılandırılan, 5-fold cross-validation kullanan ve `fitctree` (`MaxNumSplits = 100`, `gdi`) ile model eğiten fonksiyonu içerir.
 
 ## Model Değerlendirmesi (Özet)
 Dengesiz sınıf dağılımı nedeniyle yalnızca genel doğruluğa değil, arıza sınıfı (`1`) performansına da bakılmıştır:
@@ -19,6 +19,9 @@ Dengesiz sınıf dağılımı nedeniyle yalnızca genel doğruluğa değil, arı
 - **Arıza Yakalama Oranı (TPR):** ~%77.9 (kaçırma oranı FNR ~%22.1)
 - **Tahmin Kesinliği (PPV):** Arıza (`1`) tahminlerinde ~%83.5 (yanlış keşif oranı FDR ~%16.5)
 
+![TPR ve FNR Oranları](tpr_fnr.png)
+![PPV ve FDR Oranları](ppv_fdr.png)
+*5-fold cross-validation sonuçlarına göre arıza sınıfında (`1`) yakalanma (`TPR` %77.9 / `FNR` %22.1) ve tahmin kesinliği (`PPV` %83.5 / `FDR` %16.5).*
 ## Kullanım
 Veri hazırlığı tamamlandıktan sonra (`T` tablosunda `Power_W` ve `DeltaT_K` mevcutken):
 
@@ -26,5 +29,3 @@ Veri hazırlığı tamamlandıktan sonra (`T` tablosunda `Power_W` ve `DeltaT_K`
 [trainedClassifier, validationAccuracy] = trainClassifier(T);
 yTahmin = trainedClassifier.predictFcn(T);
 
-## Not ve Geliştirme Süreci
-Bu çalışma, kestirimci bakım ve makine öğrenmesi iş akışlarını öğrenme ve portfolyo amacıyla hazırlanmıştır. Veri analizi, fiziksel özellik türetme (`Power_W`, `DeltaT_K`) ve model sonuçlarının yorumlanması mühendislik mantığıyla kurgulanmış; kod yazımı, görselleştirme ve dokümantasyon adımlarında yapay zekâ desteğinden yararlanılmıştır.
