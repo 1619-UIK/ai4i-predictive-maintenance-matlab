@@ -19,8 +19,8 @@ Dengesiz sınıf dağılımı nedeniyle yalnızca genel doğruluğa değil, arı
 - **Arıza Yakalama Oranı (TPR):** ~%77.9 (kaçırma oranı FNR ~%22.1)
 - **Tahmin Kesinliği (PPV):** Arıza (`1`) tahminlerinde ~%83.5 (yanlış keşif oranı FDR ~%16.5)
 
-![TPR ve FNR Oranları](tpr_fnr.png)
-![PPV ve FDR Oranları](ppv_fdr.png)
+![TPR ve FNR Oranları](ai4i-matlab-projesi/tpr_fnr.png)
+![PPV ve FDR Oranları](ai4i-matlab-projesi/ppv_fdr.png)
 *5-fold cross-validation sonuçlarına göre arıza sınıfında (`1`) yakalanma (`TPR` %77.9 / `FNR` %22.1) ve tahmin kesinliği (`PPV` %83.5 / `FDR` %16.5).*
 ## Kullanım
 Veri hazırlığı tamamlandıktan sonra (`T` tablosunda `Power_W` ve `DeltaT_K` mevcutken):
