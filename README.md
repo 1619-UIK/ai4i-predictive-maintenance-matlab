@@ -1,6 +1,6 @@
 # AI4I 2020 Kestirimci Bakım (MATLAB)
 
-Bu depo, **AI4I 2020 Predictive Maintenance** veri seti (10.000 gözlem) üzerinde MATLAB kullanılarak yapılan fiziksel özellik türetme, arıza tiplerine göre çalışma rejimi incelemesi ve karar ağacı tabanlı arıza tahmini (`MachineFailure`) çalışmalarını içerir.
+Bu depo, AI4I 2020 Predictive Maintenance veri seti (10.000 gözlem) üzerinde MATLAB kullanılarak yapılan fiziksel özellik türetme, arıza tiplerine göre çalışma rejimi incelemesi ve karar ağacı tabanlı arıza tahmini (MachineFailure) çalışmalarını içerir. Kestirimci bakım ve makine öğrenmesi iş akışlarını pekiştirmek amacıyla hazırlanmış kişisel bir portfolyo çalışmasıdır.
 
 ## Fiziksel Yaklaşım ve Özellik Mühendisliği
 Ham sensör değerlerine ek olarak iki fiziksel değişken türetilmiştir:
@@ -26,6 +26,8 @@ Dengesiz sınıf dağılımı nedeniyle yalnızca genel doğruluğa değil, arı
 ## Kullanım
 Veri hazırlığı tamamlandıktan sonra (`T` tablosunda `Power_W` ve `DeltaT_K` mevcutken):
 
+## Veri Kaynağı
+Bu çalışmada **AI4I 2020 Predictive Maintenance Dataset** (Matzka, S., 2020 — UCI Machine Learning Repository) kullanılmıştır. Veri seti, ilgili kaynağın kullanım koşulları kapsamında akademik/öğrenme ve portfolyo amaçlı analizlerde referans gösterilerek değerlendirilmiştir. Ham veri dosyası (`ai4i2020.csv`) çalışma dizinine eklenerek çalıştırılır.
 ```matlab
 [trainedClassifier, validationAccuracy] = trainClassifier(T);
 yTahmin = trainedClassifier.predictFcn(T);
